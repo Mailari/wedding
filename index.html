@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mailari ❤️ Pooja</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: linear-gradient(to bottom, #fff5ec, #ffe4d6);
+        color: #5a3e36;
+        text-align: center;
+        overflow-x: hidden;
+      }
+
+      /* Mandala */
+      .mandala {
+        position: fixed;
+        width: 200px;
+        height: 200px;
+        background: url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Mandala_pattern.svg/512px-Mandala_pattern.svg.png")
+          no-repeat center/contain;
+        opacity: 0.2;
+        animation:
+          rotate 25s linear infinite,
+          glow 3s ease-in-out infinite alternate;
+      }
+
+      .top-left {
+        top: -50px;
+        left: -50px;
+      }
+      .top-right {
+        top: -50px;
+        right: -50px;
+      }
+      .bottom-left {
+        bottom: -50px;
+        left: -50px;
+      }
+      .bottom-right {
+        bottom: -50px;
+        right: -50px;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          filter: drop-shadow(0 0 5px gold);
+        }
+        to {
+          filter: drop-shadow(0 0 20px orange);
+        }
+      }
+
+      /* Petals */
+      .petal {
+        position: fixed;
+        width: 15px;
+        height: 15px;
+        background: radial-gradient(circle, #ff7b7b, #ffb347);
+        border-radius: 50%;
+        animation: fall linear infinite;
+        opacity: 0.7;
+      }
+
+      @keyframes fall {
+        from {
+          transform: translateY(-10vh);
+        }
+        to {
+          transform: translateY(110vh) translateX(50px);
+        }
+      }
+
+      /* Content */
+      .content {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Hero */
+      .hero {
+        height: 100vh;
+        background:
+          linear-gradient(rgba(255, 248, 240, 0.85), rgba(255, 248, 240, 0.85)),
+          url("bg.jpg") center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 2s ease-in;
+      }
+
+      h1 {
+        font-size: 3rem;
+        color: #8b0000;
+      }
+
+      .date {
+        margin-top: 10px;
+        font-size: 1.3rem;
+      }
+
+      #countdown {
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      /* Sections */
+      section {
+        padding: 50px 20px;
+        animation: fadeUp 1.5s ease;
+      }
+
+      h2 {
+        color: #b22222;
+      }
+
+      /* Cards */
+      .card {
+        background: white;
+        margin: 10px auto;
+        padding: 15px;
+        width: 260px;
+        border-radius: 10px;
+        border: 1px solid #e6d3c5;
+      }
+
+      /* Map */
+      iframe {
+        width: 90%;
+        height: 250px;
+        border-radius: 10px;
+        border: none;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(to right, #8b0000, #b22222);
+        color: white;
+        padding: 15px;
+      }
+
+      /* Music Button */
+      .music-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 12px;
+        border: none;
+        border-radius: 50%;
+        background: #8b0000;
+        color: white;
+        z-index: 999;
+        cursor: pointer;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 🎵 Background Music -->
+    <audio id="bgMusic" autoplay loop>
+      <source src="wedding_tone.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- 🔊 Music Button -->
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Mandala -->
+    <div class="mandala top-left"></div>
+    <div class="mandala top-right"></div>
+    <div class="mandala bottom-left"></div>
+    <div class="mandala bottom-right"></div>
+
+    <!-- Petals -->
+    <script>
+      for (let i = 0; i < 20; i++) {
+        let p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 5 + Math.random() * 5 + "s";
+        document.body.appendChild(p);
+      }
+    </script>
+
+    <div class="content">
+      <section class="hero">
+        <div>
+          <h1>Mailari ❤️ Pooja</h1>
+          <p>Together with their families</p>
+          <p class="date">May 10, 2026</p>
+          <div id="countdown"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Our Beginning</h2>
+        <p>
+          With blessings of our families, we invite you to celebrate the union
+          of two hearts and a beautiful journey together.
+        </p>
+        <p><strong>Mailari</strong></p>
+        <p><strong>Pooja</strong></p>
+      </section>
+
+      <section>
+        <h2>Wedding Events</h2>
+        <div class="card">
+          <h3>Haldi</h3>
+          <p>May 9, 2026</p>
+        </div>
+        <div class="card">
+          <h3>Wedding Ceremony</h3>
+          <p>May 10, 2026</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Venue</h2>
+        <p>
+          Kalaghatagi, Near APMC,<br />
+          581204 Dharwad, Hubballi,<br />
+          Karnataka
+        </p>
+
+        <iframe
+          src="https://maps.google.com/maps?q=Kalaghatagi%20APMC%20Dharwad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        ></iframe>
+      </section>
+
+      <footer>
+        <p>With love & blessings ❤️</p>
+      </footer>
+    </div>
+
+    <script>
+      const music = document.getElementById("bgMusic");
+
+      // autoplay fix
+      document.addEventListener("DOMContentLoaded", () => {
+        music.volume = 0.4;
+        music.play().catch(() => {
+          document.body.addEventListener(
+            "click",
+            () => {
+              music.play();
+            },
+            { once: true },
+          );
+        });
+      });
+
+      function toggleMusic() {
+        if (music.paused) {
+          music.play();
+        } else {
+          music.pause();
+        }
+      }
+
+      // countdown
+      const weddingDate = new Date("May 10, 2026 11:00:00").getTime();
+
+      setInterval(() => {
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+        document.getElementById("countdown").innerHTML =
+          days + " days " + hours + " hours to go";
+      }, 1000);
+    </script>
+  </body>
+</html>
